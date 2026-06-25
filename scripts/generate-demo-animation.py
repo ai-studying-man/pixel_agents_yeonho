@@ -298,7 +298,7 @@ def save_outputs() -> None:
     )
 
     gif_frames = [
-        frame.resize((800, 450), Image.Resampling.NEAREST).convert("P", palette=Image.Palette.ADAPTIVE)
+        frame.convert("P", palette=Image.Palette.ADAPTIVE)
         for frame in frames
     ]
     gif_frames[0].save(
