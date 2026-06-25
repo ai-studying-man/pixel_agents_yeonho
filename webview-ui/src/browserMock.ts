@@ -259,6 +259,67 @@ export function dispatchMockMessages(): void {
   dispatch({ type: 'wallTilesLoaded', sets: wallSets });
   dispatch({ type: 'furnitureAssetsLoaded', catalog: furnitureCatalog, sprites: furnitureSprites });
   dispatch({ type: 'layoutLoaded', layout });
+  dispatch({ type: 'agentCreated', id: 1 });
+  dispatch({
+    type: 'agentTeamInfo',
+    id: 1,
+    teamName: 'AI 교육 운영 프로젝트',
+    isTeamLead: true,
+  });
+  dispatch({
+    type: 'agentCreated',
+    id: 2,
+    isTeammate: true,
+    teammateName: 'Content',
+    parentAgentId: 1,
+  });
+  dispatch({
+    type: 'agentTeamInfo',
+    id: 2,
+    teamName: 'AI 교육 운영 프로젝트',
+    agentName: 'Content',
+    isTeamLead: false,
+    leadAgentId: 1,
+  });
+  dispatch({
+    type: 'agentCreated',
+    id: 3,
+    isTeammate: true,
+    teammateName: 'Operation',
+    parentAgentId: 1,
+  });
+  dispatch({
+    type: 'agentTeamInfo',
+    id: 3,
+    teamName: 'AI 교육 운영 프로젝트',
+    agentName: 'Operation',
+    isTeamLead: false,
+    leadAgentId: 1,
+  });
+  dispatch({
+    type: 'agentToolStart',
+    id: 1,
+    toolId: 'mock-supervisor-monitor',
+    status: 'Task: 전체 진행 상황 점검',
+    toolName: 'Task',
+  });
+  dispatch({
+    type: 'agentToolStart',
+    id: 2,
+    toolId: 'mock-content-write',
+    status: 'Write: 교육 교재 초안 작성',
+    toolName: 'Write',
+  });
+  dispatch({
+    type: 'agentToolStart',
+    id: 3,
+    toolId: 'mock-operation-read',
+    status: 'Read: 교육장 예약 가능 여부 확인',
+    toolName: 'Read',
+  });
+  dispatch({ type: 'agentStatus', id: 1, status: 'active' });
+  dispatch({ type: 'agentStatus', id: 2, status: 'active' });
+  dispatch({ type: 'agentStatus', id: 3, status: 'active' });
   dispatch({
     type: 'settingsLoaded',
     soundEnabled: false,

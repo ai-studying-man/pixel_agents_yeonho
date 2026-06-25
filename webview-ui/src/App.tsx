@@ -3,6 +3,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { toMajorMinor } from './changelogData.js';
 import { BottomToolbar } from './components/BottomToolbar.js';
 import { ChangelogModal } from './components/ChangelogModal.js';
+import { CommandCenterHUD } from './components/CommandCenterHUD.js';
 import { DebugView } from './components/DebugView.js';
 import { EditActionBar } from './components/EditActionBar.js';
 import { MigrationNotice } from './components/MigrationNotice.js';
@@ -178,7 +179,7 @@ function App() {
   }
 
   return (
-    <div ref={containerRef} className="w-full h-full relative overflow-hidden">
+    <div ref={containerRef} className="command-center-shell w-full h-full relative overflow-hidden">
       <OfficeCanvas
         officeState={officeState}
         onClick={handleClick}
@@ -199,6 +200,13 @@ function App() {
       {!isDebugMode ? (
         <>
           <ZoomControls zoom={editor.zoom} onZoomChange={editor.handleZoomChange} />
+
+          <CommandCenterHUD
+            officeState={officeState}
+            agents={agents}
+            agentTools={agentTools}
+            containerRef={containerRef}
+          />
 
           {/* Vignette overlay */}
           <div
@@ -312,8 +320,8 @@ function App() {
             <li className="text-sm mb-2">Sound notifications play immediately</li>
           </ul>
           <p className="mb-12 text-text-muted">
-            This works through Claude Code Hooks, small event listeners that notify Pixel Agents
-            whenever something happens in your Claude sessions.
+            This works through provider hooks and session logs, small event listeners that notify
+            Pixel Agents whenever something happens in your agent sessions.
           </p>
           <div className="text-center">
             <button

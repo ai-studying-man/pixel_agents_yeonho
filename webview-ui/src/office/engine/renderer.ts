@@ -11,6 +11,12 @@ import {
   BUTTON_RADIUS_ZOOM_FACTOR,
   CHARACTER_SITTING_OFFSET_PX,
   CHARACTER_Z_SORT_OFFSET,
+  COMMAND_ROLE_CONTENT_CAP,
+  COMMAND_ROLE_OPERATION_CAP,
+  COMMAND_ROLE_RANK_BLUE,
+  COMMAND_ROLE_RANK_GOLD,
+  COMMAND_ROLE_SUPERVISOR_CAP,
+  COMMAND_ROLE_SUPPORT_CAP,
   DELETE_BUTTON_BG,
   FALLBACK_FLOOR_COLOR,
   GHOST_BORDER_HOVER_FILL,
@@ -53,6 +59,59 @@ import { getCharacterSprite } from './characters.js';
 import { renderMatrixEffect } from './matrixEffect.js';
 
 // ── Render functions ────────────────────────────────────────────
+
+function getMilitaryTrim(ch: Character): { cap: string; rank: string; pipCount: number } {
+  if (ch.isTeamLead) {
+    return { cap: COMMAND_ROLE_SUPERVISOR_CAP, rank: COMMAND_ROLE_RANK_GOLD, pipCount: 5 };
+  }
+  const roleName = ch.agentName?.toLowerCase() ?? '';
+  if (roleName.includes('operation') || roleName.includes('대위')) {
+    return { cap: COMMAND_ROLE_OPERATION_CAP, rank: COMMAND_ROLE_RANK_BLUE, pipCount: 2 };
+  }
+  if (roleName.includes('content') || roleName.includes('소령')) {
+    return { cap: COMMAND_ROLE_CONTENT_CAP, rank: COMMAND_ROLE_RANK_GOLD, pipCount: 3 };
+  }
+  if (ch.leadAgentId !== undefined) {
+    return { cap: COMMAND_ROLE_SUPPORT_CAP, rank: COMMAND_ROLE_RANK_GOLD, pipCount: 3 };
+  }
+  return { cap: COMMAND_ROLE_SUPERVISOR_CAP, rank: COMMAND_ROLE_RANK_GOLD, pipCount: 1 };
+}
+
+function drawMilitaryOverlay(
+  ctx: CanvasRenderingContext2D,
+  ch: Character,
+  drawX: number,
+  drawY: number,
+  zoom: number,
+): void {
+  if (ch.isSubagent) return;
+  const trim = getMilitaryTrim(ch);
+  const unit = Math.max(1, Math.round(zoom));
+  const capX = drawX + 4 * zoom;
+  const capY = drawY + 2 * zoom;
+  const shoulderY = drawY + 13 * zoom;
+
+  ctx.save();
+  ctx.imageSmoothingEnabled = false;
+  ctx.fillStyle = trim.cap;
+  ctx.fillRect(Math.round(capX), Math.round(capY), Math.round(8 * zoom), Math.round(2 * zoom));
+  ctx.fillRect(
+    Math.round(drawX + 6 * zoom),
+    Math.round(drawY + 0.5 * zoom),
+    Math.round(4 * zoom),
+    Math.round(2 * zoom),
+  );
+
+  ctx.fillStyle = trim.rank;
+  ctx.fillRect(Math.round(drawX + 4 * zoom), Math.round(shoulderY), Math.round(2 * zoom), unit);
+  ctx.fillRect(Math.round(drawX + 10 * zoom), Math.round(shoulderY), Math.round(2 * zoom), unit);
+
+  const pipStart = drawX + Math.max(2, 8 - trim.pipCount) * zoom;
+  for (let i = 0; i < trim.pipCount; i++) {
+    ctx.fillRect(Math.round(pipStart + i * 2 * zoom), Math.round(drawY + 5 * zoom), unit, unit);
+  }
+  ctx.restore();
+}
 
 /** @internal */
 export function renderTileGrid(
@@ -200,6 +259,7 @@ export function renderScene(
       zY: charZY,
       draw: (c) => {
         c.drawImage(cached, drawX, drawY);
+        drawMilitaryOverlay(c, ch, drawX, drawY, zoom);
       },
     });
   }

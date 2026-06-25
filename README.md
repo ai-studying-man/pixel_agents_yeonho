@@ -35,6 +35,16 @@ Internally, the architecture is fully agent-agnostic and platform-agnostic: a ty
 
 ![Pixel Agents screenshot](webview-ui/public/Screenshot.jpg)
 
+## AI 교육 운영 Command Center Demo
+
+This fork customizes Pixel Agents into a Korean military command-center view for an AI education operations multi-agent team.
+
+<p align="center">
+  <img src="docs/media/pixel-agents-command-center-demo.gif" alt="AI 교육 운영 Multi-Agent System demo animation" width="800">
+</p>
+
+MP4 version: [pixel-agents-command-center-demo.mp4](docs/media/pixel-agents-command-center-demo.mp4)
+
 ## Features
 
 - **One agent, one character** — every Claude Code terminal gets its own animated character

@@ -5,6 +5,7 @@ import type { OfficeState } from '../office/engine/officeState.js';
 import { setFloorSprites } from '../office/floorTiles.js';
 import { buildDynamicCatalog } from '../office/layout/furnitureCatalog.js';
 import { migrateLayoutColors } from '../office/layout/layoutSerializer.js';
+import { getCommandRolePaletteIndex } from '../office/roleUtils.js';
 import { setCharacterTemplates } from '../office/sprites/spriteData.js';
 import {
   extractToolName,
@@ -13,7 +14,7 @@ import {
 } from '../office/toolUtils.js';
 import type { OfficeLayout, ToolActivity } from '../office/types.js';
 import { setWallSprites } from '../office/wallTiles.js';
-import { isE2E } from '../runtime.js';
+import { isBrowserRuntime, isE2E } from '../runtime.js';
 import { transport } from '../transport/index.js';
 
 export interface SubagentCharacter {
@@ -532,14 +533,29 @@ export function useExtensionMessages(
           msg.leadAgentId as number | undefined,
           msg.teamUsesTmux as boolean | undefined,
         );
+        const ch = os.characters.get(id);
+        if (ch) {
+          ch.palette = getCommandRolePaletteIndex(id, agents, ch);
+          ch.hueShift = 0;
+          saveAgentSeats(os);
+        }
       } else if (msg.type === 'agentTokenUsage') {
         const id = msg.id as number;
         os.setAgentTokens(id, msg.inputTokens as number, msg.outputTokens as number);
       }
     };
     const unsubscribe = transport.onMessage(handler);
+    const handleMockMessage = (event: MessageEvent<unknown>): void => {
+      if (!isBrowserRuntime || !import.meta.env.DEV) return;
+      if (typeof event.data !== 'object' || event.data === null || !('type' in event.data)) return;
+      handler(event.data as Parameters<typeof handler>[0]);
+    };
+    window.addEventListener('message', handleMockMessage);
     transport.send({ type: 'webviewReady' });
-    return unsubscribe;
+    return () => {
+      window.removeEventListener('message', handleMockMessage);
+      unsubscribe();
+    };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [getOfficeState]);
 

@@ -10,38 +10,45 @@
 
 :root {
   /* Core palette */
-  --color-bg: #1e1e2e;
-  --color-bg-dark: #181828;
-  --color-bg-thumb: #2a2a3a;
-  --color-border: #4a4a6a;
-  --color-accent: #6030ff;
-  --color-accent-bright: #746fff;
+  --color-bg: #111811;
+  --color-bg-dark: #0a100b;
+  --color-bg-thumb: #26331f;
+  --color-border: #6f7a49;
+  --color-accent: #d7b35a;
+  --color-accent-bright: #ffe08a;
+  --color-command-panel: #1c2619;
+  --color-command-panel-2: #26331f;
+  --color-command-border-soft: #394529;
+  --color-army-green: #314523;
+  --color-olive: #556b2f;
+  --color-khaki: #8a7a45;
+  --color-operation-navy: #1f3540;
 
   /* Text */
-  --color-text: rgba(255, 255, 255, 0.9);
-  --color-text-muted: rgba(255, 255, 255, 0.5);
+  --color-text: rgba(255, 247, 218, 0.96);
+  --color-text-muted: rgba(225, 216, 180, 0.7);
 
   /* Buttons */
-  --color-btn-bg: rgb(53, 52, 69);
-  --color-btn-hover: rgb(78, 75, 104);
-  --color-active-bg: rgb(44, 43, 109);
+  --color-btn-bg: rgb(38, 51, 31);
+  --color-btn-hover: rgb(69, 84, 43);
+  --color-active-bg: rgb(49, 69, 35);
 
   /* Semantic */
   --color-reset-text: #ecc;
-  --color-danger: #d14249;
-  --color-warning: #ff8d14;
+  --color-danger: #b94636;
+  --color-warning: #d88932;
 
   /* Status */
-  --color-status-permission: #cca700;
-  --color-status-active: #3794ff;
-  --color-status-success: #89d185;
+  --color-status-permission: #d88932;
+  --color-status-active: #78a85a;
+  --color-status-success: #9fc76b;
   --color-status-error: var(--color-danger);
 
   /* Shadow */
-  --shadow-pixel: 2px 2px 0px #0a0a14;
+  --shadow-pixel: 2px 2px 0px #050805;
 
   /* Non-utility values */
-  --vignette: radial-gradient(ellipse at center, transparent 50%, rgba(0, 0, 0, 0.6) 100%);
+  --vignette: radial-gradient(ellipse at center, transparent 48%, rgba(2, 7, 3, 0.72) 100%);
   --btn-disabled-opacity: 0.35;
 }
 
@@ -76,6 +83,13 @@
   --color-btn-hover: var(--color-btn-hover);
   --color-active-bg: var(--color-active-bg);
   --color-accent-bright: var(--color-accent-bright);
+  --color-command-panel: var(--color-command-panel);
+  --color-command-panel-2: var(--color-command-panel-2);
+  --color-command-border-soft: var(--color-command-border-soft);
+  --color-army-green: var(--color-army-green);
+  --color-olive: var(--color-olive);
+  --color-khaki: var(--color-khaki);
+  --color-operation-navy: var(--color-operation-navy);
   --color-reset-text: var(--color-reset-text);
   --color-danger: var(--color-danger);
   --color-warning: var(--color-warning);
@@ -103,7 +117,10 @@
 @layer components {
   /* Panel with standard pixel-art border + shadow */
   .pixel-panel {
-    @apply bg-bg border-2 border-border rounded-none shadow-pixel;
+    @apply bg-command-panel border-2 border-border rounded-none shadow-pixel;
+    box-shadow:
+      var(--shadow-pixel),
+      inset 0 0 0 2px rgba(215, 179, 90, 0.12);
   }
 
   /* Horizontal carousel for editor items */
@@ -114,6 +131,323 @@
   /* Pulsing dot animation (DebugView, ToolOverlay) */
   .pixel-pulse {
     animation: pixel-pulse 1.5s ease-in-out infinite;
+  }
+}
+
+.command-center-shell {
+  background:
+    linear-gradient(rgba(215, 179, 90, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(215, 179, 90, 0.03) 1px, transparent 1px),
+    radial-gradient(circle at 50% 12%, rgba(215, 179, 90, 0.14), transparent 32%),
+    var(--color-bg-dark);
+  background-size:
+    16px 16px,
+    16px 16px,
+    auto,
+    auto;
+}
+
+.command-center-hud {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  color: var(--color-text);
+  text-shadow: 1px 1px 0 #050805;
+}
+
+.command-banner {
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: min(560px, calc(100vw - 32px));
+  justify-content: center;
+  padding: 8px 14px 10px;
+  border: 2px solid var(--color-accent);
+  background:
+    linear-gradient(180deg, rgba(49, 69, 35, 0.96), rgba(17, 24, 17, 0.96)),
+    var(--color-command-panel);
+  box-shadow:
+    var(--shadow-pixel),
+    inset 0 0 0 2px rgba(215, 179, 90, 0.16);
+  transform: translateX(-50%);
+}
+
+.command-banner h1 {
+  margin: 0;
+  color: var(--color-accent-bright);
+  font-size: 28px;
+  line-height: 1;
+  letter-spacing: 0;
+  text-align: center;
+}
+
+.command-banner__eyebrow {
+  margin: 0 0 3px;
+  color: var(--color-text-muted);
+  font-size: 16px;
+  line-height: 1;
+  text-align: center;
+}
+
+.command-banner__wing {
+  width: 46px;
+  height: 8px;
+  border-top: 2px solid var(--color-accent);
+  border-bottom: 2px solid var(--color-accent);
+  background: rgba(215, 179, 90, 0.16);
+}
+
+.mission-monitor,
+.task-board,
+.agent-status-panel {
+  position: absolute;
+  border: 2px solid var(--color-border);
+  background:
+    linear-gradient(180deg, rgba(38, 51, 31, 0.92), rgba(10, 16, 11, 0.94)),
+    var(--color-command-panel);
+  box-shadow:
+    var(--shadow-pixel),
+    inset 0 0 0 2px rgba(215, 179, 90, 0.1);
+}
+
+.mission-monitor {
+  top: 82px;
+  left: 16px;
+  width: min(330px, calc(100vw - 32px));
+  padding: 10px;
+}
+
+.mission-monitor > div:first-child {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.mission-monitor strong {
+  color: var(--color-accent-bright);
+  font-size: 30px;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.mission-monitor p {
+  margin: 6px 0 0;
+  color: var(--color-text-muted);
+  font-size: 16px;
+  line-height: 1.2;
+}
+
+.command-panel-label {
+  margin: 0;
+  color: var(--color-accent);
+  font-size: 16px;
+  line-height: 1;
+}
+
+.mission-monitor__bar {
+  height: 12px;
+  margin-top: 8px;
+  border: 2px solid var(--color-command-border-soft);
+  background: var(--color-bg-dark);
+}
+
+.mission-monitor__bar span {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, var(--color-status-active), var(--color-accent));
+}
+
+.task-board {
+  left: 220px;
+  right: 270px;
+  bottom: 14px;
+  min-height: 148px;
+  padding: 10px;
+}
+
+.task-board__title,
+.agent-status-panel h2 {
+  margin: 0 0 8px;
+  color: var(--color-accent-bright);
+  font-size: 18px;
+  line-height: 1;
+  text-align: center;
+}
+
+.task-board__grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.task-column {
+  min-width: 0;
+  padding: 7px;
+  border: 1px solid var(--color-command-border-soft);
+  background: rgba(10, 16, 11, 0.56);
+}
+
+.task-column h2 {
+  margin: 0 0 7px;
+  color: var(--color-text);
+  font-size: 15px;
+  line-height: 1;
+  text-align: center;
+}
+
+.task-column ul {
+  display: grid;
+  gap: 5px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.task-column li {
+  position: relative;
+  padding-left: 12px;
+  color: var(--color-text-muted);
+  font-size: 15px;
+  line-height: 1.14;
+}
+
+.task-column li::before {
+  position: absolute;
+  left: 0;
+  top: 4px;
+  width: 6px;
+  height: 6px;
+  content: '';
+  background: var(--color-accent);
+}
+
+.agent-status-panel {
+  right: 16px;
+  top: 82px;
+  width: 238px;
+  padding: 10px;
+}
+
+.agent-status-row {
+  display: grid;
+  grid-template-columns: 10px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
+  padding: 6px;
+  border: 1px solid var(--color-command-border-soft);
+  background: rgba(10, 16, 11, 0.62);
+}
+
+.agent-status-row + .agent-status-row {
+  margin-top: 6px;
+}
+
+.agent-status-row strong,
+.agent-status-row p {
+  display: block;
+  overflow: hidden;
+  margin: 0;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.agent-status-row strong {
+  color: var(--color-text);
+  font-size: 17px;
+  line-height: 1;
+}
+
+.agent-status-row strong span,
+.agent-status-row p {
+  color: var(--color-text-muted);
+}
+
+.agent-status-row p {
+  margin-top: 4px;
+  font-size: 14px;
+  line-height: 1;
+}
+
+.agent-status-row__dot {
+  width: 8px;
+  height: 8px;
+  background: var(--color-status-success);
+}
+
+.agent-status-row__dot.is-active {
+  background: var(--color-status-active);
+  animation: pixel-pulse 1.3s ease-in-out infinite;
+}
+
+.agent-status-row__dot.is-waiting {
+  background: var(--color-status-permission);
+}
+
+.agent-status-row__badge {
+  color: var(--color-accent);
+  font-size: 12px;
+  line-height: 1;
+}
+
+.role-supervisor {
+  border-color: rgba(215, 179, 90, 0.82);
+}
+
+.role-content {
+  border-color: rgba(120, 168, 90, 0.72);
+}
+
+.role-operation {
+  border-color: rgba(92, 134, 150, 0.72);
+}
+
+@media (max-width: 920px) {
+  .mission-monitor {
+    display: none;
+  }
+
+  .task-board {
+    left: 16px;
+    right: 16px;
+    min-height: 0;
+  }
+
+  .agent-status-panel {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .command-banner {
+    top: 8px;
+    min-width: calc(100vw - 20px);
+    padding-inline: 8px;
+  }
+
+  .command-banner h1 {
+    font-size: 22px;
+  }
+
+  .command-banner__eyebrow,
+  .command-banner__wing {
+    display: none;
+  }
+
+  .task-board {
+    left: 8px;
+    right: 8px;
+    bottom: 180px;
+    max-height: 230px;
+    overflow: hidden;
+  }
+
+  .task-board__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
